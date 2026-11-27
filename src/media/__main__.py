@@ -3,7 +3,7 @@ import argparse
 import json
 from .catalog import Catalog
 from .models import MediaItem
-from .error import CatalogError, EmptyFile
+from .error import CatalogError, EmptyFile,NotFoundErr
 
 
 def do_add(args, cat):
@@ -120,10 +120,8 @@ def main():
 
     try:
         args.func(args, cat)
-    except CatalogError as e:
-        raise e("ошибка")
     except Exception as e:
-        raise e("чтото пошло не так")
+        print(f"ошибка: {e}")
 
 
 if __name__ == "__main__":
