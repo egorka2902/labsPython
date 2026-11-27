@@ -11,3 +11,6 @@ class NotFoundErr(CatalogError):
 
 class FileErr(CatalogError):
     pass
+
+class EmptyFile(CatalogError):
+    pass

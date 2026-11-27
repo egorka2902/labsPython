@@ -42,7 +42,7 @@ class MediaItem:
         if not isinstance(raw, dict):
             raise TypeError("Не словарь")
         for field in raw:
-            if field not in raw:
+            if field not in fields:
                 raise TypeError(f"не существующее поле {field}")
         return cls(
             item_id=raw["item_id"],
