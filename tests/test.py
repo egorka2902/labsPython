@@ -5,7 +5,6 @@ from media.catalog import Catalog
 from media.models import MediaItem
 from media.error import CatalogError, CatalogTypeError, NotFoundErr, FileErr, DublicateError
 
-
 def test_dubl():
     try:
         cat = Catalog()
@@ -147,7 +146,7 @@ def test_round_trip_json():
 def test_broken_json():
     path = "tmp_broken.json"
     with open(path, "w", encoding="utf-8") as f:
-        f.write('{"format_version": 1, "items": [ {oops')
+        f.write('{"format_version": 1, "items": [ {oo')
 
     cat = Catalog()
     try:
