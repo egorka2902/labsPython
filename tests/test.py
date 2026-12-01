@@ -70,7 +70,7 @@ def test_get():
     assert cat.get("item-1") is item
 
     try:
-        cat.get("нет_такого")
+        cat.get("нет такого")
     except Exception as e:
         assert isinstance(e, NotFoundErr)
 
@@ -108,7 +108,7 @@ def test_find_by_category_and_name():
         assert isinstance(e, CatalogError)
 
     try:
-        cat.find_by_name("нет_такого_названия")
+        cat.find_by_name("нет такого названия")
     except Exception as e:
         assert isinstance(e, CatalogError)
 
@@ -116,7 +116,7 @@ def test_find_by_category_and_name():
 def test_iteration_order():
     cat = Catalog()
     cat.load("catalog.json")
-    assert [i.item_id for i in cat] == ["item-1488", "goyda"]
+    assert [i.item_id for i in cat] == ["1489", "goyda"]
 
     cat2 = Catalog()
     cat2.add(MediaItem("second", "B", "film", 2011, "movie", "Y", 120))
@@ -190,7 +190,7 @@ def test_no_partial_changes_after_load_error():
             assert isinstance(e, error)
 
         assert dict(cat.items) == before
-        assert [i.item_id for i in cat] == ["item-1488", "goyda"]
-        assert cat.get("item-1488") is before["item-1488"]
+        assert [i.item_id for i in cat] == ["1489", "goyda"]
+        assert cat.get("1489") is before["1489"]
         assert len(cat) == 2
         assert "new-1" not in cat
