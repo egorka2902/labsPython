@@ -1,9 +1,15 @@
-﻿import pytest
-import json
-import os
+﻿import json
+
 from media.catalog import Catalog
+from media.error import (
+    CatalogError,
+    CatalogTypeError,
+    DublicateError,
+    FileErr,
+    NotFoundErr,
+)
 from media.models import MediaItem
-from media.error import CatalogError, CatalogTypeError, NotFoundErr, FileErr, DublicateError
+
 
 def test_dubl():
     try:

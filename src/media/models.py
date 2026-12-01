@@ -1,5 +1,7 @@
 from dataclasses import dataclass
+
 from .error import CatalogError as err
+
 FORMAT_VERSION = 1
 @dataclass
 class MediaItem:

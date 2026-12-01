@@ -1,7 +1,7 @@
-from .error import CatalogError,CatalogTypeError,NotFoundErr,FileErr,DublicateError
-import json, os
+import json
 
-from .models import MediaItem, FORMAT_VERSION
+from .error import CatalogError, CatalogTypeError, DublicateError, FileErr, NotFoundErr
+from .models import FORMAT_VERSION, MediaItem
 
 
 class Catalog:
@@ -57,16 +57,16 @@ class Catalog:
         try:
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data,f, ensure_ascii=False, indent=2)#ensure_ascii норм чтение, indent отступы для читаемости
-        except FileNotFoundError as e:
+        except FileNotFoundError:
             raise NotFoundErr("файл не найден")
     def load(self, path):
         
         try:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-        except FileNotFoundError as e:
+        except FileNotFoundError:
             raise NotFoundErr("файл не найден")
-        except json.JSONDecodeError as e:
+        except json.JSONDecodeError:
             raise FileErr("нечитаемый файл")
         if not isinstance(data,dict):
             raise CatalogTypeError("не словарь")
@@ -83,7 +83,7 @@ class Catalog:
         for i, raw in enumerate(items_dict):
             try:
                 item = MediaItem.fromdict(raw)
-            except CatalogError as err:
+            except CatalogError:
                 raise CatalogTypeError("невалидный объект")
             if item.item_id in nrw_items:
                 raise DublicateError(f"дубликат id: {item.item_id}")

@@ -1,9 +1,10 @@
 
 import argparse
 import json
+
 from .catalog import Catalog
+from .error import CatalogError, EmptyFile
 from .models import MediaItem
-from .error import CatalogError, EmptyFile,NotFoundErr
 
 
 def do_add(args, cat):
