@@ -52,8 +52,11 @@ def do_remove(args, cat):
 
 
 def do_len(args, cat):
-    print(len(cat))
-
+    try:
+        cat.load(args.path)
+        print(len(cat))
+    except Exception as e:
+        print(e)
 
 def do_list(args, cat):
     for item in cat:
