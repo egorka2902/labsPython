@@ -116,8 +116,8 @@ def main():
     if args.command != "load":
         try:
             cat.load(args.path)
-        except Exception:
-            pass
+        except Exception as e:
+            raise e(f"ошибка {e}")
 
     try:
         args.func(args, cat)
