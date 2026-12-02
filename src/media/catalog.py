@@ -11,7 +11,7 @@ class Catalog:
     def add(self, item):
         if not (isinstance(item,MediaItem)):
             raise CatalogTypeError("объект класса не MediaItem")
-        if item.item_id in self.items:
+        if item.item_id in self.items or item.name in self.items:
             raise DublicateError("id уже существует")
         self.items[item.item_id] = item
 
