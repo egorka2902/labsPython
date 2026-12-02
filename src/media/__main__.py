@@ -28,7 +28,7 @@ def do_add(args, cat):
 
     try:
         item = MediaItem.fromdict(raw)
-    except Exception as e:
+    except CatalogError as e:
         raise CatalogError(f"невалидный элемент: {e}")
 
     cat.add(item)
@@ -52,11 +52,7 @@ def do_remove(args, cat):
 
 
 def do_len(args, cat):
-    try:
-        cat.load(args.path)
-        print(len(cat))
-    except Exception as e:
-        print(e)
+    print(len(cat))
 
 def do_list(args, cat):
     for item in cat:
@@ -119,12 +115,13 @@ def main():
     if args.command != "load":
         try:
             cat.load(args.path)
-        except Exception as e:
-            raise e(f"ошибка {e}")
+        except CatalogError as e:
+            print(e)
+            return
 
     try:
         args.func(args, cat)
-    except Exception as e:
+    except CatalogError as e:
         print(f"ошибка: {e}")
 
 

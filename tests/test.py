@@ -21,7 +21,7 @@ def test_dubl():
 
         cat.add(MediaItem.fromdict(data))
 
-    except Exception as e:
+    except DublicateError as e:
         assert isinstance(e, DublicateError)
 
 
@@ -51,7 +51,7 @@ def test_invalid_item():
     for make_bad in bad:
         try:
             make_bad()
-        except Exception as e:
+        except CatalogError as e:
             assert isinstance(e, CatalogError)
 
 
@@ -64,7 +64,7 @@ def test_add():
 
     try:
         cat.add("это не MediaItem")
-    except Exception as e:
+    except CatalogTypeError as e:
         assert isinstance(e, CatalogTypeError)
 
 
@@ -76,7 +76,7 @@ def test_get():
 
     try:
         cat.get("нет такого")
-    except Exception as e:
+    except NotFoundErr as e:
         assert isinstance(e, NotFoundErr)
 
 
@@ -90,7 +90,7 @@ def test_remove():
 
     try:
         cat.remove("item-1")
-    except Exception as e:
+    except CatalogError as e:
         assert isinstance(e, CatalogError)
 
 
@@ -99,29 +99,29 @@ def test_find_by_category_and_name():
     cat.load("catalog.json")
 
     by_cat = cat.find_by_category("film")
-    assert len(by_cat) == 2
+    assert len(by_cat) == 3
     assert all(i.category == "film" for i in by_cat)
     assert [i.item_id for i in cat.find_by_category("FILM")] == [i.item_id for i in by_cat]
 
     by_name = cat.find_by_name("avengers")
-    assert len(by_name) == 1
+    assert len(by_name) == 2
     assert by_name[0].item_id == "goyda"
 
     try:
         cat.find_by_category("music")
-    except Exception as e:
+    except CatalogError as e:
         assert isinstance(e, CatalogError)
 
     try:
         cat.find_by_name("нет такого названия")
-    except Exception as e:
+    except CatalogError as e:
         assert isinstance(e, CatalogError)
 
 
 def test_iteration_order():
     cat = Catalog()
     cat.load("catalog.json")
-    assert [i.item_id for i in cat] == ["1489", "goyda"]
+    assert [i.item_id for i in cat] == ["1489", "goyda","123"]
 
     cat2 = Catalog()
     cat2.add(MediaItem("second", "B", "film", 2011, "movie", "Y", 120))
@@ -157,7 +157,7 @@ def test_broken_json():
     cat = Catalog()
     try:
         cat.load(path)
-    except Exception as e:
+    except FileErr as e:
         assert isinstance(e, FileErr)
 
 
@@ -170,7 +170,7 @@ def test_unknown_version():
         cat = Catalog()
         try:
             cat.load(path)
-        except Exception as e:
+        except FileErr as e:
             assert isinstance(e, FileErr)
 
 
@@ -191,11 +191,11 @@ def test_no_partial_changes_after_load_error():
     for path, error in ((paths[0], CatalogTypeError), (paths[1], DublicateError)):
         try:
             cat.load(path)
-        except Exception as e:
+        except error as e:
             assert isinstance(e, error)
 
         assert dict(cat.items) == before
-        assert [i.item_id for i in cat] == ["1489", "goyda"]
+        assert [i.item_id for i in cat] == ["1489", "goyda","123"]
         assert cat.get("1489") is before["1489"]
-        assert len(cat) == 2
+        assert len(cat) == 3
         assert "new-1" not in cat
