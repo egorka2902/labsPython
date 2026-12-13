@@ -21,6 +21,6 @@ def writeres(r,n):
         with open("fib_bench.csv",'w', encoding='utf-8',newline='') as f:
             writer = csv.writer(f)
             writer.writerows(strct)
-    except Exception as e:
+    except csv.Error as e:
         raise e(f"error :{e}")
 writeres(10,10)
