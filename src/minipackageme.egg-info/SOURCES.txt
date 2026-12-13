@@ -1,0 +1,13 @@
+pyproject.toml
+src/minipackageme.egg-info/PKG-INFO
+src/minipackageme.egg-info/SOURCES.txt
+src/minipackageme.egg-info/dependency_links.txt
+src/minipackageme.egg-info/top_level.txt
+src/package/__main__.py
+src/package/bench.py
+src/package/errors.py
+src/package/fibonacci.py
+src/package/gen.py
+src/package/sort_arr.py
+src/package/stack.py
+tests/tests.py
