@@ -10,4 +10,4 @@ src/package/fibonacci.py
 src/package/gen.py
 src/package/sort_arr.py
 src/package/stack.py
-tests/tests.py
+tests/test.py

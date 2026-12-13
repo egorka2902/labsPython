@@ -1,8 +1,8 @@
 
-from .errors import EmptyLst, NotList, DublErr
-from .bench import bench
+from package.errors import NotList
+from package.bench import bench
 import csv
-from .gen import gen_random,pochti_sort,gen_sorted,gen_dupl,gen_reverse
+from package.gen import gen_random,pochti_sort,gen_sorted,gen_dupl,gen_reverse
 
 def bubble(c: list):
     if not isinstance(c, list):
@@ -59,6 +59,7 @@ def writeres():
     for b in z:
         for i,j in zip(funcs,func_names):
             cf = i(b,seed)
+            strct.append([j,"-----",bench(i,5,b)])
             strct.append([j,"bubble", bench(bubble,5,cf)])
             strct.append([j,"merge",bench(merge_sort,5,cf)])
     try:
