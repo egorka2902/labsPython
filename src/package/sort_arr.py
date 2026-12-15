@@ -7,7 +7,7 @@ from package.gen import gen_random,pochti_sort,gen_sorted,gen_dupl,gen_reverse
 def bubble(c: list):
     if not isinstance(c, list):
         raise NotList("неверный тип данных на вход")
-    arr = list(c)
+    arr = list(c.copy())
     n = len(arr)
     if n == 0:
         return arr
@@ -23,7 +23,7 @@ def bubble(c: list):
 
 
 def merge_sort(arr: list):
-    c = arr
+    c = arr.copy()
     n = len(arr)
     
     if n <= 1:
